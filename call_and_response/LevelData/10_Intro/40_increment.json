@@ -1,0 +1,40 @@
+[
+    {
+        "c": [
+            1, "increment", "eval", 2, ";;",
+            2, "increment", "eval", "what", ";;",
+            3, "increment", "eval", 4
+        ],
+        "r": 3
+    },
+    {
+        "c": [
+            0, "++", "eval", "what"
+        ],
+        "r": 1
+    },
+    {
+        "c": [
+            1, "what", "increase", "eval", 2
+        ],
+        "r": 0
+    },
+    {
+        "c": [
+            2, 0, "what", "eval", 3
+        ],
+        "r": "increase"
+    },
+    {
+        "c": [
+            3, "what", "what", "eval", 4
+        ],
+        "r": "++"
+    },
+    {
+        "c": [
+            4, "what", "eval", 5
+        ],
+        "r": "++"
+    }
+]

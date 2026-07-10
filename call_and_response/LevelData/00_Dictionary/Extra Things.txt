@@ -1,0 +1,4 @@
+"DELIMIT," -> word for the parser that means start delimiting with commas instead of semicolons
+"DELIMIT;" -> word for the parser that means stop delimiting with commas instead of semicolons
+
+"no_delimit" -> json component. defaults to false. if true, semicolons are not used for the transmission.
