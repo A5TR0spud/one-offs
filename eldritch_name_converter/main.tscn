@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b1wllbsmjp8n7"]
+
+[ext_resource type="Script" uid="uid://dbt4pbyajewqb" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Main" type="Control" unique_id=1856723829]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="Name" type="LineEdit" parent="." unique_id=913968784]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.5
+offset_top = -192.0
+offset_right = 260.5
+offset_bottom = -145.5
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Type name here..."
+
+[node name="Submit" type="Button" parent="." unique_id=1963192290]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -91.0
+offset_right = 176.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Convert"
+
+[node name="Output" type="Label" parent="." unique_id=951028443]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -346.0
+offset_top = -27.5
+offset_right = 205.5
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Copy" type="Button" parent="." unique_id=751663781]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 214.0
+offset_top = -29.0
+offset_right = 297.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Copy"
+
+[node name="Process" type="RichTextLabel" parent="." unique_id=2118162052]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -332.0
+offset_top = 40.0
+offset_right = 332.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Submit" to="." method="_on_submit_pressed"]
+[connection signal="pressed" from="Copy" to="." method="_on_copy_pressed"]
