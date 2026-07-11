@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3 uid="uid://cp3bi267x1uj5"]
+
+[ext_resource type="Shader" uid="uid://c0apqc6fo773c" path="res://Shaders/LineFiltering.gdshader" id="1_huv63"]
+[ext_resource type="Texture2D" uid="uid://lbu8sjyx8vpa" path="res://Assets/Bricks/Brick_ConnectionMap.png" id="2_72mmd"]
+[ext_resource type="Texture2D" uid="uid://dt6lww6ud33a2" path="res://Assets/Bricks/Brick.png" id="3_j05sp"]
+[ext_resource type="Script" uid="uid://r5d8dvimjjpt" path="res://Scenes/Instantiable/Bricks/brick_base.gd" id="4_rfdno"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1yp6t"]
+shader = ExtResource("1_huv63")
+shader_parameter/ConnectionMap = ExtResource("2_72mmd")
+shader_parameter/Tolerance = 0.203125
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_huv63"]
+size = Vector2(39, 39)
+
+[node name="BrickBase" type="Sprite2D"]
+material = SubResource("ShaderMaterial_1yp6t")
+texture = ExtResource("3_j05sp")
+script = ExtResource("4_rfdno")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+z_index = -1
+shape = SubResource("RectangleShape2D_huv63")

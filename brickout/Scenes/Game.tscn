@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 uid="uid://c14jo0tpyh474"]
+
+[ext_resource type="Shader" uid="uid://c0apqc6fo773c" path="res://Shaders/LineFiltering.gdshader" id="1_gl6un"]
+[ext_resource type="Texture2D" uid="uid://j24isq158sql" path="res://Assets/Bricks/Refresh.png" id="3_kldst"]
+[ext_resource type="PackedScene" uid="uid://bpa31m31b56nm" path="res://Scenes/Instantiable/Balls/BallBase.tscn" id="6_7lihs"]
+[ext_resource type="Texture2D" uid="uid://bv4ajq825cvkm" path="res://Assets/Paddles/StandardPaddle_ConnectionMap.png" id="7_2irst"]
+[ext_resource type="Script" uid="uid://blymongdscvu" path="res://Scenes/brick_maker.gd" id="7_bf53h"]
+[ext_resource type="Texture2D" uid="uid://cp67ximx5vbhd" path="res://Assets/Paddles/StandardPaddle.png" id="7_fgofq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7lihs"]
+shader = ExtResource("1_gl6un")
+shader_parameter/ConnectionMap = ExtResource("3_kldst")
+shader_parameter/Tolerance = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2irst"]
+shader = ExtResource("1_gl6un")
+shader_parameter/ConnectionMap = ExtResource("7_2irst")
+shader_parameter/Tolerance = 0.0351563
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Brick2" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_7lihs")
+position = Vector2(170, 211)
+texture = ExtResource("3_kldst")
+
+[node name="StandardPaddle" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2irst")
+position = Vector2(0, 142)
+texture = ExtResource("7_fgofq")
+vframes = 2
+
+[node name="BrickMaker" type="Node2D" parent="."]
+script = ExtResource("7_bf53h")
+
+[node name="PingPongBall" parent="." instance=ExtResource("6_7lihs")]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bpa31m31b56nm"]
+
+[ext_resource type="Shader" uid="uid://c0apqc6fo773c" path="res://Shaders/LineFiltering.gdshader" id="1_h5e5a"]
+[ext_resource type="Texture2D" uid="uid://8ng0d01jd88l" path="res://Assets/Balls/PingPongBall_ConnectionMap.png" id="2_g5b2o"]
+[ext_resource type="Texture2D" uid="uid://7l8dbu44aruv" path="res://Assets/Balls/PingPongBall.png" id="3_8ljv0"]
+[ext_resource type="Script" uid="uid://bxsgkv2mavpvf" path="res://Scenes/Instantiable/Balls/ball_base.gd" id="4_g5b2o"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g5b2o"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b2bpf"]
+shader = ExtResource("1_h5e5a")
+shader_parameter/ConnectionMap = ExtResource("2_g5b2o")
+shader_parameter/Tolerance = 0.40625
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5b2o"]
+radius = 10.5
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1153870894]
+physics_material_override = SubResource("PhysicsMaterial_g5b2o")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+custom_integrator = true
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("4_g5b2o")
+
+[node name="PingPongBall" type="Sprite2D" parent="." unique_id=1618175128]
+material = SubResource("ShaderMaterial_b2bpf")
+texture = ExtResource("3_8ljv0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512092966]
+z_index = -1
+shape = SubResource("CircleShape2D_g5b2o")
